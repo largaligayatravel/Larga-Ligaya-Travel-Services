@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Blog - Larga Ligaya Travel</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            order: 1;
+        }
+
+        .contact-info {
+            font-size: 0.9rem;
+            display: flex;
+            gap: 2rem;
+            order: 3;
+            margin-left: auto;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #d4af37;
+            text-decoration: none;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo img {
+            height: 60px;
+            width: auto;
+            background: white;
+            border-radius: 50%;
+            padding: 5px;
+        }
+
+        nav {
+            order: 2;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            color: #d4af37;
+        }
+
+        .blog-hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400"><rect fill="%231a1a2e" width="1200" height="400"/><circle cx="300" cy="150" r="100" fill="%23d4af37" opacity="0.1"/><circle cx="900" cy="250" r="80" fill="%23d4af37" opacity="0.1"/></svg>');
+            background-size: cover;
+            background-position: center;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 80px;
+        }
+
+        .blog-hero h1 {
+            font-size: 4rem;
+            color: white;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .blog-section {
+            padding: 5rem 2rem;
+            background: #f5f5f5;
+        }
+
+        .blog-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .blog-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .blog-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .blog-content {
+            padding: 2rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .blog-category {
+            display: inline-block;
+            background: #d4af37;
+            color: #1a1a2e;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            align-self: flex-start;
+        }
+
+        .blog-content h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: #1a1a2e;
+            line-height: 1.4;
+        }
+
+        .blog-excerpt {
+            color: #666;
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .blog-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 1px solid #eee;
+        }
+
+        .blog-date {
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        .read-more {
+            color: #d4af37;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        .read-more:hover {
+            color: #1a1a2e;
+        }
+
+        footer {
+            background: #1a1a2e;
+            color: white;
+            padding: 3rem 2rem 1rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            color: #d4af37;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: #d4af37;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: #d4af37;
+            color: #1a1a2e;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            transition: transform 0.3s;
+        }
+
+        .social-links a:hover {
+            transform: scale(1.1);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #999;
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .contact-info {
+                flex-direction: column;
+                gap: 0.5rem;
+                text-align: center;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .blog-hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .blog-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .logo span {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="header-left">
+                <a href="index.html" class="logo">
+                    <img src="https://image2url.com/images/1765799774191-1c485f39-e2f9-4f87-85fe-5652319f47eb.jfif" alt="Larga Ligaya Travel">
+                    <span>Larga Ligaya Travel</span>
+                </a>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">HOME</a></li>
+                    <li><a href="index.html#about">ABOUT US</a></li>
+                    <li><a href="index.html#benefits">BENEFITS</a></li>
+                    <li><a href="blog.html">BLOG</a></li>
+                    <li><a href="index.html#reviews">REVIEWS</a></li>
+                    <li><a href="book.html">BOOK</a></li>
+                </ul>
+            </nav>
+            <div class="contact-info">
+                <span>📧 Larga Ligaya Travel</span>
+                <span>📞 +63 991 540 9737</span>
+            </div>
+        </div>
+    </header>
+
+    <section class="blog-hero">
+        <h1>Our Blog</h1>
+    </section>
+
+    <section class="blog-section" id="blog">
+        <div class="blog-container">
+            <div class="blog-grid">
+                <!-- Blog Post 1 -->
+                <div class="blog-card">
+                    <img src="https://image2url.com/images/1765805748278-f22f22ba-bf58-4653-a8bc-58bcb4bd39b6.jfif" alt="Binurong Point" class="blog-image">
+                    <div class="blog-content">
+                        <span class="blog-category">Bunurong Point</span>
+                        <h3>A stunning natural attraction in Brgy. Guinsaanan, Baras, Catanduanes, Philippines known for its dramatic rolling green hills, cliff-side views, and panoramic vistas of the Pacific Ocean.</h3>
+                        <p class="blog-excerpt">A scientific cliffside lookout offering panoramic views of the Pacific Ocean; historically a lookout point for fishermen and early settlers.</p>
+                        <div class="blog-meta">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Blog Post 2 -->
+                <div class="blog-card">
+                    <img src="https://image2url.com/images/1765805821421-64dfa302-31e2-432f-962c-9a1210937cbf.jfif" alt="Puraran Beach" class="blog-image">
+                    <div class="blog-content">
+                        <span class="blog-category">Puraran Beach</span>
+                        <h3>Puraran Beach, located in Baras, Catanduanes</h3>
+                        <p class="blog-excerpt">Famous for its strong waves and surfing spots; historically a quiet coastal village that became a hub for local surfing culture</p>
+                        <div class="blog-meta">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Blog Post 3 -->
+                <div class="blog-card">
+                    <img src="https://image2url.com/images/1765805999992-7061e85d-3b52-4244-8d9a-539d05b248da.jfif" alt="Bato Church" class="blog-image">
+                    <div class="blog-content">
+                        <span class="blog-category">Bato Church</span>
+                        <h3>Located at the town of Bato, Catanduanes.</h3>
+                        <p class="blog-excerpt">A historic stone church with spanish-era architecture, perfefct for cultural snapshots and a glimpse of local faith traditions.</p>
+                        <div class="blog-meta">
+                        </div>
+                    </div>
+                </div>
+
+            
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>LARGA LIGAYA TRAVEL</h3>
+                <p>Welcome to Larga Ligaya Travel – Your Gateway to Exceptional Vacations</p>
+            </div>
+
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">HOME</a></li>
+                    <li><a href="index.html#about">ABOUT US</a></li>
+                    <li><a href="index.html#benefits">BENEFITS</a></li>
+                    <li><a href="index.html#faqs">FAQs</a></li>
+                    <li><a href="blog.html">BLOG</a></li>
+                    <li><a href="index.html#reviews">REVIEWS</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Get In Touch</h3>
+                <ul>
+                    <li><a href="mailto:largaligayatravel@gmail.com">📧 largaligayatravel@gmail.com</a></li>
+                    <li><a href="tel:+639915409737">📞 +63 991 540 9737</a></li>
+                </ul>
+                <div class="social-links">
+                    <a href="#" title="Instagram">📷</a>
+                    <a href="#" title="Facebook">f</a>
+                    <a href="#" title="Twitter">🐦</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2024 Larga Ligaya Travel Serv. All Rights Reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms and Conditions</a></p>
+        </div>
+    </footer>
+</body>
+</html>

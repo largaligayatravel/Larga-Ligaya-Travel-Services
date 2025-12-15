@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Your Trip - Larga Ligaya Travel</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #d4af37;
+            text-decoration: none;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo img {
+            height: 60px;
+            width: auto;
+            background: white;
+            border-radius: 50%;
+            padding: 5px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            color: #d4af37;
+        }
+
+        .booking-hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400"><rect fill="%231a1a2e" width="1200" height="400"/><path d="M0,200 Q300,100 600,200 T1200,200 L1200,400 L0,400 Z" fill="%2316213e"/></svg>');
+            background-size: cover;
+            background-position: center;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 80px;
+            text-align: center;
+            color: white;
+        }
+
+        .booking-hero h1 {
+            font-size: 3.5rem;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+        }
+
+        .booking-container {
+            max-width: 1000px;
+            margin: -50px auto 4rem;
+            padding: 0 2rem;
+        }
+
+        .booking-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            overflow: hidden;
+        }
+
+        .booking-header {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .booking-header h2 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .booking-header p {
+            color: #d4af37;
+            font-size: 1.1rem;
+        }
+
+        .booking-steps {
+            display: flex;
+            justify-content: space-around;
+            padding: 2rem;
+            background: #f9f9f9;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .step {
+            text-align: center;
+            flex: 1;
+            position: relative;
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: #d4af37;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0 auto 1rem;
+        }
+
+        .step.active .step-number {
+            background: #1a1a2e;
+            box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.3);
+        }
+
+        .step.completed .step-number {
+            background: #4CAF50;
+        }
+
+        .step-title {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .booking-form {
+            padding: 3rem;
+        }
+
+        .form-section {
+            display: none;
+        }
+
+        .form-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: #1a1a2e;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 3px solid #d4af37;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #333;
+            font-weight: 600;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #d4af37;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            background: #f9f9f9;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .checkbox-item:hover {
+            background: #f0f0f0;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: auto;
+            margin-right: 1rem;
+            cursor: pointer;
+        }
+
+        .package-card {
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .package-card:hover {
+            border-color: #d4af37;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .package-card.selected {
+            border-color: #1a1a2e;
+            background: #f9f9f9;
+        }
+
+        .package-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .package-name {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #1a1a2e;
+        }
+
+        .package-price {
+            font-size: 1.5rem;
+            color: #d4af37;
+            font-weight: bold;
+        }
+
+        .package-features {
+            list-style: none;
+            padding-left: 1rem;
+        }
+
+        .package-features li {
+            margin-bottom: 0.5rem;
+            color: #666;
+        }
+
+        .package-features li:before {
+            content: "✓ ";
+            color: #4CAF50;
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: #d4af37;
+            color: #1a1a2e;
+        }
+
+        .btn-primary:hover {
+            background: #f0c952;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+        }
+
+        .btn-secondary {
+            background: #e0e0e0;
+            color: #333;
+        }
+
+        .btn-secondary:hover {
+            background: #d0d0d0;
+        }
+
+        .summary-section {
+            background: #f9f9f9;
+            padding: 2rem;
+            border-radius: 12px;
+            margin-top: 2rem;
+        }
+
+        .summary-title {
+            font-size: 1.5rem;
+            color: #1a1a2e;
+            margin-bottom: 1.5rem;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .summary-label {
+            color: #666;
+        }
+
+        .summary-value {
+            font-weight: 600;
+            color: #1a1a2e;
+        }
+
+        .summary-total {
+            font-size: 1.5rem;
+            color: #d4af37;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 2px solid #d4af37;
+        }
+
+        .success-message {
+            text-align: center;
+            padding: 3rem;
+        }
+
+        .success-icon {
+            font-size: 5rem;
+            color: #4CAF50;
+            margin-bottom: 1rem;
+        }
+
+        .success-message h2 {
+            color: #1a1a2e;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .success-message p {
+            color: #666;
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        .booking-reference {
+            background: #f9f9f9;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+        }
+
+        .booking-reference strong {
+            color: #d4af37;
+            font-size: 1.3rem;
+        }
+
+        footer {
+            background: #1a1a2e;
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        @media (max-width: 768px) {
+            .booking-hero h1 {
+                font-size: 2rem;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .booking-steps {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .booking-form {
+                padding: 1.5rem;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <a href="index.html" class="logo">
+                <img src="https://image2url.com/images/1765799774191-1c485f39-e2f9-4f87-85fe-5652319f47eb.jfif" alt="Larga Ligaya Travel">
+                <span>Larga Ligaya Travel</span>
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="index.html#home">HOME</a></li>
+                    <li><a href="index.html#about">ABOUT US</a></li>
+                    <li><a href="index.html#benefits">BENEFITS</a></li>
+                    <li><a href="blog.html">BLOG</a></li>
+                    <li><a href="index.html#reviews">REVIEWS</a></li>
+                    <li><a href="book.html">BOOK</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="booking-hero">
+        <h1>Book Your Dream Vacation</h1>
+    </div>
+
+    <div class="booking-container">
+        <div class="booking-card">
+            <div class="booking-header">
+                <h2>Plan Your Journey</h2>
+                <p>Complete the form below to start your adventure</p>
+            </div>
+
+            <div class="booking-steps">
+                <div class="step active" id="step1-indicator">
+                    <div class="step-number">1</div>
+                    <div class="step-title">Trip Details</div>
+                </div>
+                <div class="step" id="step2-indicator">
+                    <div class="step-number">2</div>
+                    <div class="step-title">Travel Package</div>
+                </div>
+                <div class="step" id="step3-indicator">
+                    <div class="step-number">3</div>
+                    <div class="step-title">Personal Info</div>
+                </div>
+                <div class="step" id="step4-indicator">
+                    <div class="step-number">4</div>
+                    <div class="step-title">Confirmation</div>
+                </div>
+            </div>
+
+            <form class="booking-form" id="bookingForm">
+                <div class="form-section active" id="step1">
+                    <h3 class="section-title">Where would you like to go?</h3>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="destination">Destination Country *</label>
+                            <select id="destination" required>
+                                <option value="">Select destination</option>
+                                <option value="vietnam">Da Nang, Vietnam</option>
+                                <option value="malaysia">Catanduanes, Philippines</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="travelType">Travel Type *</label>
+                            <select id="travelType" required>
+                                <option value="">Select travel type</option>
+                                <option value="solo">Solo Travel</option>
+                                <option value="couple">Couple</option>
+                                <option value="family">Family</option>
+                                <option value="group">Group (Barkada)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="departureDate">Departure Date *</label>
+                            <input type="date" id="departureDate" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="returnDate">Return Date *</label>
+                            <input type="date" id="returnDate" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="adults">Number of Adults *</label>
+                            <input type="number" id="adults" min="1" max="20" value="1" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="children">Number of Children</label>
+                            <input type="number" id="children" min="0" max="10" value="0">
+                        </div>
+                    </div>
+
+                    <div class="button-group">
+                        <button type="button" class="btn btn-primary" onclick="nextStep(2)">Continue</button>
+                    </div>
+                </div>
+
+                <div class="form-section" id="step2">
+                    <h3 class="section-title">Choose Your Package</h3>
+                    
+                    <div class="package-card" onclick="selectPackage('basic')">
+                        <div class="package-header">
+                            <div class="package-name">📦 Basic Package</div>
+                            <div class="package-price">₱25,000/person</div>
+                        </div>
+                        <ul class="package-features">
+                            <li>Round-trip airfare</li>
+                            <li>3-star hotel accommodation</li>
+                            <li>Airport transfers</li>
+                            <li>Basic travel insurance</li>
+                        </ul>
+                    </div>
+
+                    <div class="package-card" onclick="selectPackage('standard')">
+                        <div class="package-header">
+                            <div class="package-name">⭐ Standard Package</div>
+                            <div class="package-price">₱45,000/person</div>
+                        </div>
+                        <ul class="package-features">
+                            <li>Round-trip airfare</li>
+                            <li>4-star hotel accommodation</li>
+                            <li>Airport transfers & tour transport</li>
+                            <li>Comprehensive travel insurance</li>
+                            <li>2 guided city tours</li>
+                            <li>Daily breakfast included</li>
+                        </ul>
+                    </div>
+
+                    <div class="package-card" onclick="selectPackage('premium')">
+                        <div class="package-header">
+                            <div class="package-name">💎 Premium Package</div>
+                            <div class="package-price">₱75,000/person</div>
+                        </div>
+                        <ul class="package-features">
+                            <li>Round-trip business class airfare</li>
+                            <li>5-star luxury hotel accommodation</li>
+                            <li>Private airport transfers & transport</li>
+                            <li>Premium travel insurance</li>
+                            <li>5 guided tours & excursions</li>
+                            <li>All meals included</li>
+                            <li>Spa treatment voucher</li>
+                            <li>24/7 concierge service</li>
+                        </ul>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label>Add-ons (Optional)</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-item">
+                                <input type="checkbox" id="visa" value="visa">
+                                <span>Visa Processing Assistance (+₱3,500)</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" id="travel-sim" value="travel-sim">
+                                <span>International Travel SIM Card (+₱1,200)</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" id="travel-guide" value="travel-guide">
+                                <span>Personal Travel Guide (+₱8,000)</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="button-group">
+                        <button type="button" class="btn btn-secondary" onclick="prevStep(1)">Back</button>
+                        <button type="button" class="btn btn-primary" onclick="nextStep(3)">Continue</button>
+                    </div>
+                </div>
+
+                <div class="form-section" id="step3">
+                    <h3 class="section-title">Your Information</h3>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName">First Name *</label>
+                            <input type="text" id="firstName" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="lastName">Last Name *</label>
+                            <input type="text" id="lastName" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Phone Number *</label>
+                            <input type="tel" id="phone" placeholder="+63" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="passport">Passport Number *</label>
+                            <input type="text" id="passport" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="passportExpiry">Passport Expiry Date *</label>
+                            <input type="date" id="passportExpiry" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="address">Complete Address *</label>
+                        <textarea id="address" required></textarea>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="specialRequests">Special Requests or Dietary Requirements</label>
+                        <textarea id="specialRequests" placeholder="Any special requests, dietary restrictions, or accessibility needs?"></textarea>
+                    </div>
+
+                    <div class="button-group">
+                        <button type="button" class="btn btn-secondary" onclick="prevStep(2)">Back</button>
+                        <button type="button" class="btn btn-primary" onclick="nextStep(4)">Review Booking</button>
+                    </div>
+                </div>
+
+                <div class="form-section" id="step4">
+                    <h3 class="section-title">Booking Summary</h3>
+                    
+                    <div class="summary-section">
+                        <h4 class="summary-title">Trip Details</h4>
+                        <div class="summary-item">
+                            <span class="summary-label">Destination:</span>
+                            <span class="summary-value" id="summaryDestination">-</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Travel Dates:</span>
+                            <span class="summary-value" id="summaryDates">-</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Travelers:</span>
+                            <span class="summary-value" id="summaryTravelers">-</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Package:</span>
+                            <span class="summary-value" id="summaryPackage">-</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Contact:</span>
+                            <span class="summary-value" id="summaryContact">-</span>
+                        </div>
+                        <div class="summary-item summary-total">
+                            <span class="summary-label">Estimated Total:</span>
+                            <span class="summary-value" id="summaryTotal">₱0</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label class="checkbox-item">
+                            <input type="checkbox" id="terms" required>
+                            <span>I agree to the <a href="#" style="color: #d4af37;">Terms and Conditions</a> and <a href="#" style="color: #d4af37;">Privacy Policy</a></span>
+                        </label>
+                    </div>
+
+                    <div class="button-group">
+                        <button type="button" class="btn btn-secondary" onclick="prevStep(3)">Back</button>
+                        <button type="submit" class="btn btn-primary">Confirm Booking</button>
+                    </div>
+                </div>
+
+                <div class="form-section" id="success">
+                    <div class="success-message">
+                        <div class="success-icon">✓</div>
+                        <h2>Booking Confirmed!</h2>
+                        <p>Thank you for choosing Larga Ligaya Travel Services</p>
+                        <div class="booking-reference">
+                            <p>Your booking reference number:</p>
+                            <strong id="referenceNumber">LLT-2024-XXXXX</strong>
+                        </div>
+                        <p>We've sent a confirmation email to your registered email address with all the details of your booking.</p>
+                        <p>Our team will contact you within 24-48 hours to finalize your travel arrangements.</p>
+                        <a href="index.html" class="btn btn-primary" style="display: inline-block; text-decoration: none; margin-top: 2rem;">Return to Home</a>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2024 Larga Ligaya Travel. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        let currentStep = 1;
+        let selectedPackage = null;
+        const packagePrices = {
+            basic: 25000,
+            standard: 45000,
+            premium: 75000
+        };
+
+        const addOnPrices = {
+            visa: 3500,
+            'travel-sim': 1200,
+            'travel-guide': 8000
+        };
+
+        function nextStep(step) {
+            const currentSection = document.getElementById(`step${currentStep}`);
+            const inputs = currentSection.querySelectorAll('input[required], select[required], textarea[required]');
+            let valid = true;
+
+            inputs.forEach(input => {
+                if (!input.value) {
+                    valid = false;
+                    input.style.borderColor = 'red';
+                } else {
+                    input.style.borderColor = '#e0e0e0';
+                }
+            });
+
+            if (step === 3 && !selectedPackage) {
+                alert('Please select a travel package');
+                return;
+            }
+
+            if (!valid && step !== 1) {
+                alert('Please fill in all required fields');
+                return;
+            }
+
+            if (step === 4) {
+                updateSummary();
+            }
+
+            document.getElementById(`step${currentStep}`).classList.remove('active');
+            document.getElementById(`step${currentStep}-indicator`).classList.remove('active');
+            document.getElementById(`step${currentStep}-indicator`).classList.add('completed');
+
+            currentStep = step;
+            document.getElementById(`step${currentStep}`).classList.add('active');
+            document.getElementById(`step${currentStep}-indicator`).classList.add('active');
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function prevStep(step) {
+            document.getElementById(`step${currentStep}`).classList.remove('active');
+            document.getElementById(`step${currentStep}-indicator`).classList.remove('active');
+            
+            currentStep = step;
+            document.getElementById(`step${currentStep}`).classList.add('active');
+            document.getElementById(`step${currentStep}-indicator`).classList.add('active');
+            document.getElementById(`step${currentStep}-indicator`).classList.remove('completed');
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function selectPackage(packageType) {
+            document.querySelectorAll('.package-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+
+            event.currentTarget.classList.add('selected');
+            selectedPackage = packageType;
+        }
+
+        function updateSummary() {
+            const destination = document.getElementById('destination').selectedOptions[0].text;
+            const departureDate = document.getElementById('departureDate').value;
+            const returnDate = document.getElementById('returnDate').value;
+            const adults = parseInt(document.getElementById('adults').value);
+            const children = parseInt(document.getElementById('children').value);
+            const firstName = document.getElementById('firstName').value;
+            const email = document.getElementById('email').value;
+
+            document.getElementById('summaryDestination').textContent = destination;
+            document.getElementById('summaryDates').textContent = `${departureDate} to ${returnDate}`;
+            document.getElementById('summaryTravelers').textContent = `${adults} Adult(s), ${children} Child(ren)`;
+            
+            let packageName = selectedPackage.charAt(0).toUpperCase() + selectedPackage.slice(1) + ' Package';
+            document.getElementById('summaryPackage').textContent = packageName;
+            document.getElementById('summaryContact').textContent = `${firstName} (${email})`;
+
+            let total = packagePrices[selectedPackage] * adults;
+            
+            // Add add-ons
+            if (document.getElementById('visa').checked) total += addOnPrices.visa;
+            if (document.getElementById('travel-sim').checked) total += addOnPrices['travel-sim'];
+            if (document.getElementById('travel-guide').checked) total += addOnPrices['travel-guide'];
+
+            document.getElementById('summaryTotal').textContent = `₱${total.toLocaleString()}`;
+        }
+
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const refNumber = 'LLT-2024-' + Math.floor(10000 + Math.random() * 90000);
+            document.getElementById('referenceNumber').textContent = refNumber;
+            
+            document.getElementById('step4').classList.remove('active');
+            document.getElementById('success').classList.add('active');
+            
+            document.getElementById('step4-indicator').classList.add('completed');
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
